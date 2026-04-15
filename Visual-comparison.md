@@ -1,3 +1,12 @@
+When comparing the visual output of both methods, Sobel clearly produces more readable and immediate edge results than Laplacian. Even at a 3×3 kernel, Sobel gives strong, continuous outlines that are easy to see and work well in real time. Laplacian at 3×3, on the other hand, is much weaker, a lot of edges are barely visible or feel incomplete, which makes it less useful on its own for clear in-game visuals. When increasing the Laplacian kernel size to 7×7, the edges become much more noticeable and start to look usable, but they still tend to feel a bit sharper and noisier compared to Sobel.
+
+From a performance and complexity point of view, Laplacian is generally lighter. Even at 7×7, it still ends up being less expensive than Sobel at 3×3, which shows that Sobel has more cost per pixel due to combining directional gradients. This makes Laplacian more attractive when raw performance or higher FPS is the priority, especially if you can afford slightly weaker or noisier edge output.
+
+Sobel, on the other hand, costs more but gives better results right away. You don’t really need to increase its kernel size to get usable edges, since even 3×3 already looks clean and stable. That makes it more consistent for real-time applications where visual clarity matters more than squeezing out extra FPS.
+
+Overall, Laplacian can be more efficient and scales better in terms of raw cost, but it needs larger kernels to become visually solid. Sobel is more expensive, but gives better-looking and more reliable edges at smaller configurations, which makes it the more practical choice when visual quality is the main goal.
+
+
 Base scene
 <img width="863" height="619" alt="image" src="https://github.com/user-attachments/assets/3faf6d7a-9cdc-4e57-989a-14b07efc82d1" />
 
