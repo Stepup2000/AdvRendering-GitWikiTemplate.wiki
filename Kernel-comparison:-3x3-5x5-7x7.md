@@ -4,4 +4,6 @@
 
 Increasing kernel size impacts Sobel and Laplacian differently. While both filters become slower with larger kernels, Sobel shows a steep performance drop (approximately halving in FPS with each increase), whereas Laplacian degrades much more gradually.
 
-This is due to Sobel performing two convolutions and additional gradient computations per pixel, amplifying the cost of larger kernels. In contrast, Laplacian uses a single convolution and remains relatively efficient even at larger sizes. Notably, Sobel with a 3×3 kernel (~50 FPS) is still slower than Laplacian with a 7×7 kernel (~75 FPS), demonstrating that algorithmic complexity dominates over kernel size in this comparison.
+This happens because Sobel does more work per pixel. It applies two separate filters—one for horizontal edges and one for vertical edges—and then combines them to calculate the final gradient. As the kernel size increases, each of these steps becomes more expensive, so the total cost rises quickly.
+
+Laplacian is simpler in comparison. It only applies a single filter, so even with larger kernels, the amount of extra computation stays relatively low and the filter remains more efficient.
